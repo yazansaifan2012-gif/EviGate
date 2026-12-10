@@ -1,0 +1,15 @@
+# install torch first with the CUDA build that matches your driver, for example:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+transformers>=4.46
+accelerate>=0.34
+bitsandbytes>=0.43
+datasets>=2.20
+huggingface_hub>=0.24
+sentencepiece
+protobuf
+tiktoken
+numpy
+pandas
+pyarrow
+scikit-learn
+matplotlib

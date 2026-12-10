@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+data/
+data_gulf/
+data_egy/
+results*/
+logs/
+*.log
+_cache/
