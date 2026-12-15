@@ -360,8 +360,10 @@ def dialect_protocol(tag, methods, groups="dev", seeds=5, K=5, alphas=ALPHAS, n_
         for label, a1, a2 in aurc_pairs:
             p1, p2 = aurc_val(*a1), aurc_val(*a2)
             diffs = [aurc_val(*a1, W[b][bidx_all]) - aurc_val(*a2, W[b][bidx_all]) for b in range(n_boot_aurc)]
+            dn = np.asarray(diffs); B = len(dn)
+            pv = min(1.0, (2 * min((dn <= 0).sum(), (dn >= 0).sum()) + 1) / (B + 1))
             out["aurc_pairs"][label] = dict(a=p1, b=p2, diff=p1 - p2, lo=float(np.percentile(diffs, 2.5)),
-                                            hi=float(np.percentile(diffs, 97.5)))
+                                            hi=float(np.percentile(diffs, 97.5)), p=float(pv), n_boot=int(B))
     return out
 
 
